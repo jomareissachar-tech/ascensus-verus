@@ -2,453 +2,319 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ascensus Verus — The True Ascent</title>
-<style>
-:root {
-  --paper: #f4eedf;
-  --ink: #393326;
-  --gold: #9c8250;
-  --stone: #d8c9ab;
-}
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Georgia, serif;
-}
-header {
-  text-align: center;
-  padding: 55px 20px 30px;
-  border-bottom: 1px solid var(--gold);
-}
-h1 {
-  font-weight: normal;
-  font-size: clamp(28px, 5vw, 52px);
-  letter-spacing: 6px;
-  margin: 15px 0;
-}
-.subtitle {
-  font-style: italic;
-  color: #796746;
-}
-nav {
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background: var(--ink);
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-button {
-  font: inherit;
-  cursor: pointer;
-  padding: 12px 20px;
-  border: 1px solid var(--gold);
-  background: var(--paper);
-  color: var(--ink);
-}
-button:hover { background: #e4d6b9; }
-nav button {
-  background: transparent;
-  color: var(--paper);
-  border: none;
-}
-nav button:hover { background: #66583e; }
-main {
-  max-width: 1050px;
-  margin: auto;
-  padding: 35px 20px;
-}
-section[hidden] { display: none; }
-.intro {
-  text-align: center;
-  line-height: 1.8;
-  max-width: 650px;
-  margin: 0 auto 35px;
-}
-.book {
-  margin: 35px 0;
-  padding: 24px 0;
-  border-top: 1px solid var(--gold);
-}
-.book-title {
-  text-align: center;
-  letter-spacing: 4px;
-  font-weight: normal;
-}
-.staircase {
-  display: flex;
-  flex-direction: column-reverse;
-  gap: 12px;
-  padding: 20px 0;
-}
-.step {
-  width: 70%;
-  padding: 24px;
-  background: linear-gradient(120deg,#eee4cf,#d8c9ab);
-  border: 1px solid #b19b72;
-  box-shadow: 0 7px 0 #b4a17e, 5px 10px 10px #0001;
-  text-align: left;
-  overflow-wrap: anywhere;
-}
-.step small {
-  display: block;
-  color: #796746;
-  margin-bottom: 8px;
-}
-.therefore {
-  color: var(--gold);
-  font-style: italic;
-  padding: 4px 0;
-}
-.detail {
-  border: 1px solid var(--gold);
-  background: #fffaf0;
-  padding: 25px;
-  margin: 25px 0;
-  line-height: 1.7;
-}
-.argument-row {
-  border-left: 3px solid var(--gold);
-  padding: 15px 20px;
-  margin: 15px 0;
-  background: #eae1ce;
-}
-label {
-  display: block;
-  margin: 18px 0 6px;
-}
-input, textarea, select {
-  width: 100%;
-  padding: 12px;
-  font: inherit;
-  color: var(--ink);
-  background: #fffaf0;
-  border: 1px solid #b7a582;
-}
-textarea { min-height: 90px; }
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin: 20px 0;
-}
-.editor-row {
-  padding: 16px 0;
-  border-bottom: 1px solid #cbbd9f;
-}
-.editor-row button {
-  padding: 6px 12px;
-  margin: 4px;
-}
-footer {
-  text-align: center;
-  padding: 35px;
-  border-top: 1px solid var(--gold);
-  color: #796746;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+  <title>Ascensus Verus — The True Ascent</title>
+
+  <meta name="description"
+    content="An interactive reconstruction of the
+    philosophical argument of Boethius'
+    Consolation of Philosophy.">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="ascent.js" defer></script>
 </head>
+
 <body>
 
 <header>
-  <div style="font-size:26px;color:#9c8250">Π — Θ</div>
+  <div class="latin">Anicius Manlius Severinus Boethius</div>
   <h1>ASCENSUS VERUS</h1>
   <p class="subtitle">The True Ascent</p>
-  <p>An interactive reconstruction of the
-  <i>Consolation of Philosophy</i></p>
+  <div class="latin">De Consolatione Philosophiae</div>
 </header>
 
-<nav>
-  <button onclick="show('ascent')">The Ascent</button>
-  <button onclick="show('argument')">The Argument</button>
-  <button onclick="show('scriptorium')">The Scriptorium</button>
+<nav aria-label="Main navigation">
+  <button id="nav-ascent" class="active"
+    onclick="showPage('ascent')">
+    The Ascent
+  </button>
+
+  <button id="nav-argument"
+    onclick="showPage('argument')">
+    The Argument
+  </button>
+
+  <button id="nav-scriptorium"
+    onclick="showPage('scriptorium')">
+    The Scriptorium
+  </button>
 </nav>
 
 <main>
-<section id="ascent">
-  <div class="intro">
-    <h2>What has Athens to do with Jerusalem?</h2>
-    <p>Follow the ascent of reason through the five books
-    of Boethius' Consolation of Philosophy.</p>
-    <p>Begin with Book I and ascend each staircase
-    from its lowest step.</p>
-  </div>
-  <div id="stairs"></div>
-  <div id="detail" class="detail" hidden></div>
-</section>
 
-<section id="argument" hidden>
-  <h2>The Argument</h2>
-  <p>A scholarly overview of the philosophical progression.</p>
-  <div id="argument-list"></div>
-</section>
+  <!-- THE ARCHITECTURAL ASCENT -->
 
-<section id="scriptorium" hidden>
-  <h2>The Scriptorium</h2>
-  <p>Compose, edit and arrange the steps of your ascent.</p>
-  <p><strong>Important:</strong> Changes are saved in this
-  browser only. Export your work before leaving a shared
-  computer.</p>
+  <section id="ascent">
 
-  <label for="book">Book</label>
-  <select id="book">
-    <option value="1">Book I</option>
-    <option value="2">Book II</option>
-    <option value="3">Book III</option>
-    <option value="4">Book IV</option>
-    <option value="5">Book V</option>
-  </select>
+    <div id="viewport">
 
-  <label for="kind">Type of proposition</label>
-  <select id="kind">
-    <option>Premise</option>
-    <option>Conclusion</option>
-    <option>Objection</option>
-    <option>Reply</option>
-  </select>
+      <svg id="scene"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 1000 600"
+        aria-label="The philosophical ascent of Boethius">
 
-  <label for="proposition">Philosophical proposition</label>
-  <textarea id="proposition"></textarea>
+        <defs>
 
-  <label for="reference">Textual reference</label>
-  <input id="reference" placeholder="Book III, Prose 10">
+          <linearGradient id="marble"
+            x1="0%" y1="0%" x2="100%" y2="0%">
 
-  <label for="quotation">Quotation from Boethius</label>
-  <textarea id="quotation"></textarea>
+            <stop offset="0%" stop-color="#817969"/>
+            <stop offset="18%" stop-color="#b4aa94"/>
+            <stop offset="42%" stop-color="#ded5bf"/>
+            <stop offset="65%" stop-color="#c7bda7"/>
+            <stop offset="100%" stop-color="#8e8573"/>
 
-  <label for="reason">Logical connection / subsidiary premises</label>
-  <textarea id="reason"></textarea>
+          </linearGradient>
 
-  <label for="commentary">Commentary: Athens and Jerusalem</label>
-  <textarea id="commentary"></textarea>
+          <linearGradient id="capital"
+            x1="0%" y1="0%" x2="0%" y2="100%">
 
-  <div class="actions">
-    <button onclick="saveStep()">Save step</button>
-    <button onclick="clearEditor()">New step</button>
-  </div>
+            <stop offset="0%" stop-color="#e5dac0"/>
+            <stop offset="45%" stop-color="#c8bda4"/>
+            <stop offset="100%" stop-color="#8c826d"/>
 
-  <h3>Manage steps</h3>
-  <div id="editor-list"></div>
+          </linearGradient>
 
-  <h3>Project backups</h3>
-  <div class="actions">
-    <button onclick="exportData()">Export project</button>
-    <button onclick="document.getElementById('import').click()">
-      Import project
-    </button>
-    <input type="file" id="import" accept=".json"
-      hidden onchange="importData(event)">
-  </div>
-</section>
+          <linearGradient id="iron"
+            x1="0%" y1="0%" x2="100%" y2="0%">
+
+            <stop offset="0%" stop-color="#141613"/>
+            <stop offset="45%" stop-color="#484a43"/>
+            <stop offset="100%" stop-color="#191b18"/>
+
+          </linearGradient>
+
+          <radialGradient id="glory">
+
+            <stop offset="0%"
+              stop-color="#fff4bb"
+              stop-opacity=".95"/>
+
+            <stop offset="40%"
+              stop-color="#f6dfa0"
+              stop-opacity=".5"/>
+
+            <stop offset="100%"
+              stop-color="#f6dfa0"
+              stop-opacity="0"/>
+
+          </radialGradient>
+
+        </defs>
+
+        <rect id="background"
+          x="0" y="0"
+          width="1000" height="600"
+          fill="#30322f"/>
+
+        <g id="bars"></g>
+
+        <g id="world">
+          <g id="pillars"></g>
+          <g id="boethius"></g>
+          <g id="crown"></g>
+        </g>
+
+      </svg>
+
+      <div id="stage-label">EXILIUM</div>
+
+    </div>
+
+    <!-- PERMANENT JOURNEY TRACKER -->
+
+    <div class="journey-controls">
+
+      <div class="control-row">
+
+        <button id="descend-button"
+          aria-label="Descend">
+          &#8595; Descend
+        </button>
+
+        <input id="progress"
+          type="range"
+          min="0"
+          max="100"
+          step="0.01"
+          value="0"
+          aria-label="Progress through the ascent">
+
+        <span id="percentage">0%</span>
+
+        <button id="ascend-button"
+          aria-label="Ascend">
+          Ascend &#8593;
+        </button>
+
+      </div>
+
+      <div class="progress-labels">
+        <span>EXILIUM</span>
+        <span>ASCENSUS</span>
+        <span>PATRIA</span>
+      </div>
+
+    </div>
+
+    <section id="reading-panel"
+      class="reading-panel"
+      hidden>
+    </section>
+
+  </section>
+
+  <!-- CONVENTIONAL SCHOLARLY ARGUMENT -->
+
+  <section id="argument"
+    class="scholarly-page"
+    hidden>
+
+    <h2>THE ARGUMENT</h2>
+
+    <p>
+      A sequential reconstruction of the philosophical
+      argument of the five books of the
+      <i>Consolation of Philosophy</i>.
+    </p>
+
+    <div id="argument-list"></div>
+
+  </section>
+
+  <!-- THE SCRIPTORIUM -->
+
+  <section id="scriptorium"
+    class="scholarly-page"
+    hidden>
+
+    <h2>THE SCRIPTORIUM</h2>
+
+    <p>
+      Construct, revise and annotate the philosophical
+      propositions that constitute the ascent.
+    </p>
+
+    <p>
+      <strong>Development notice:</strong>
+      Changes are currently saved in this browser only.
+      Export your work before leaving this computer.
+      Permanent online saving is not yet enabled.
+    </p>
+
+    <form onsubmit="event.preventDefault(); saveStep();">
+
+      <label for="book">Book</label>
+
+      <select id="book">
+        <option value="1">Book I</option>
+        <option value="2">Book II</option>
+        <option value="3">Book III</option>
+        <option value="4">Book IV</option>
+        <option value="5">Book V</option>
+      </select>
+
+      <label for="kind">Type of proposition</label>
+
+      <select id="kind">
+        <option>Premise</option>
+        <option>Definition</option>
+        <option>Observation</option>
+        <option>Distinction</option>
+        <option>Objection</option>
+        <option>Response</option>
+        <option>Inference</option>
+        <option>Conclusion</option>
+      </select>
+
+      <label for="proposition">
+        Philosophical proposition
+      </label>
+
+      <textarea id="proposition"
+        placeholder="The statement inscribed upon the pillar"
+        required></textarea>
+
+      <label for="reference">Textual reference</label>
+
+      <input id="reference"
+        placeholder="Book, prose or metre">
+
+      <label for="quotation">Quotation from Boethius</label>
+
+      <textarea id="quotation"
+        placeholder="Relevant passage from the text">
+      </textarea>
+
+      <label for="reason">Logical connection</label>
+
+      <textarea id="reason"
+        placeholder="How does this proposition follow
+        from what has preceded it?">
+      </textarea>
+
+      <label for="commentary">Philosophical commentary</label>
+
+      <textarea id="commentary"
+        placeholder="Interpretation, qualifications
+        and philosophical observations">
+      </textarea>
+
+      <div class="actions">
+
+        <button type="submit">
+          Save proposition
+        </button>
+
+        <button type="button"
+          onclick="clearEditor()">
+          Clear form
+        </button>
+
+      </div>
+
+    </form>
+
+    <hr>
+
+    <h2>PROJECT DATA</h2>
+
+    <div class="actions">
+
+      <button onclick="exportData()">
+        Export propositions
+      </button>
+
+      <button onclick="document.getElementById('import-file').click()">
+        Import propositions
+      </button>
+
+      <input id="import-file"
+        type="file"
+        accept=".json,application/json"
+        onchange="importData(event)"
+        hidden>
+
+    </div>
+
+    <hr>
+
+    <h2>EXISTING PROPOSITIONS</h2>
+
+    <div id="editor-list"></div>
+
+  </section>
+
 </main>
 
 <footer>
-  ASCENSUS VERUS<br>
-  <i>The True Ascent</i>
+  ASCENSUS VERUS
+  &middot;
+  DE CONSOLATIONE PHILOSOPHIAE
 </footer>
 
-<script>
-const romans = ['I','II','III','IV','V'];
-const fields = ['book','kind','proposition','reference',
-                'quotation','reason','commentary'];
-
-const initial = romans.map((r,i) => ({
-  book: String(i+1),
-  kind: 'Premise',
-  proposition: 'Your first proposition for Book ' + r,
-  reference: '',
-  quotation: '',
-  reason: '',
-  commentary: ''
-}));
-
-let steps = initial;
-try {
-  const saved = localStorage.getItem('ascensus-verus');
-  if(saved) steps = JSON.parse(saved);
-} catch(e) {}
-
-let editing = -1;
-
-function esc(value) {
-  return String(value || '').replace(/[&<>"']/g,
-    c => ({'&':'&amp;','<':'&lt;','>':'&gt;',
-    '"':'&quot;',"'":'&#39;'}[c]));
-}
-
-function show(id) {
-  ['ascent','argument','scriptorium'].forEach(name => {
-    document.getElementById(name).hidden = name !== id;
-  });
-  window.scrollTo(0,0);
-}
-
-function persist() {
-  try {
-    localStorage.setItem('ascensus-verus',
-      JSON.stringify(steps));
-  } catch(e) {
-    alert('Browser storage unavailable. Export your project.');
-  }
-  render();
-}
-
-function render() {
-  let stairs = '';
-  let argument = '';
-
-  romans.forEach((r,b) => {
-    const group = steps.map((s,i)=>({...s,index:i}))
-      .filter(s=>Number(s.book)===b+1);
-
-    stairs += `<div class="book">
-      <h2 class="book-title">BOOK ${r}</h2>
-      <div class="staircase">`;
-
-    argument += `<h2>Book ${r}</h2>`;
-
-    group.forEach((s,j) => {
-      const offset = group.length > 1
-        ? (j/(group.length-1))*30 : 0;
-
-      if(j>0) {
-        stairs += `<div class="therefore"
-          style="margin-left:${offset}%">↑ Therefore</div>`;
-        argument += '<p>∴ Therefore</p>';
-      }
-
-      stairs += `<button class="step"
-        style="margin-left:${offset}%"
-        onclick="openStep(${s.index})">
-        <small>${r}.${j+1} · ${esc(s.kind)}</small>
-        ${esc(s.proposition)}
-        </button>`;
-
-      argument += `<div class="argument-row">
-        <small>${r}.${j+1} · ${esc(s.kind)}</small>
-        <p>${esc(s.proposition)}</p>
-        <i>${esc(s.reference)}</i>
-        <p>${esc(s.reason)}</p>
-        </div>`;
-    });
-
-    stairs += '</div></div>';
-  });
-
-  document.getElementById('stairs').innerHTML = stairs;
-  document.getElementById('argument-list').innerHTML = argument;
-
-  document.getElementById('editor-list').innerHTML =
-    steps.map((s,i)=>`<div class="editor-row">
-      <strong>Book ${romans[Number(s.book)-1]}</strong>
-      <p>${esc(s.proposition)}</p>
-      <button onclick="editStep(${i})">Edit</button>
-      <button onclick="moveStep(${i},-1)">↑</button>
-      <button onclick="moveStep(${i},1)">↓</button>
-      <button onclick="deleteStep(${i})">Delete</button>
-      </div>`).join('');
-}
-
-function openStep(i) {
-  const s = steps[i];
-  const panel = document.getElementById('detail');
-  panel.hidden = false;
-  panel.innerHTML = `
-    <small>BOOK ${romans[Number(s.book)-1]} · ${esc(s.kind)}</small>
-    <h2>${esc(s.proposition)}</h2>
-    <p><i>${esc(s.quotation)}</i></p>
-    <p>${esc(s.reference)}</p>
-    <h3>Logical connection</h3>
-    <p>${esc(s.reason)||'Not yet supplied.'}</p>
-    <h3>Athens and Jerusalem</h3>
-    <p>${esc(s.commentary)||'Not yet supplied.'}</p>
-    <button onclick="this.parentElement.hidden=true">Close</button>`;
-  panel.scrollIntoView({behavior:'smooth'});
-}
-
-function saveStep() {
-  const s = {};
-  fields.forEach(f=>{
-    s[f]=document.getElementById(f).value;
-  });
-  if(!s.proposition.trim()) {
-    alert('Please enter a proposition.');
-    return;
-  }
-  if(editing<0) steps.push(s);
-  else steps[editing]=s;
-  clearEditor();
-  persist();
-}
-
-function editStep(i) {
-  editing=i;
-  fields.forEach(f=>{
-    document.getElementById(f).value=steps[i][f]||'';
-  });
-  window.scrollTo(0,0);
-}
-
-function clearEditor() {
-  editing=-1;
-  fields.slice(2).forEach(f=>{
-    document.getElementById(f).value='';
-  });
-}
-
-function deleteStep(i) {
-  if(confirm('Delete this step?')) {
-    steps.splice(i,1);
-    clearEditor();
-    persist();
-  }
-}
-
-function moveStep(i,d) {
-  let j=i+d;
-  while(j>=0 && j<steps.length &&
-        steps[j].book!==steps[i].book) j+=d;
-  if(j<0 || j>=steps.length) return;
-  [steps[i],steps[j]]=[steps[j],steps[i]];
-  clearEditor();
-  persist();
-}
-
-function exportData() {
-  const blob=new Blob([JSON.stringify(steps,null,2)],
-    {type:'application/json'});
-  const url=URL.createObjectURL(blob);
-  const a=document.createElement('a');
-  a.href=url;
-  a.download='ascensus-verus.json';
-  a.click();
-  URL.revokeObjectURL(url);
-}
-
-async function importData(event) {
-  try {
-    const data=JSON.parse(await event.target.files[0].text());
-    if(!Array.isArray(data) || !data.every(s=>
-      s && typeof s.proposition==='string' &&
-      ['1','2','3','4','5'].includes(String(s.book))))
-      throw new Error('Invalid project');
-    if(confirm('Replace the current project?')) {
-      steps=data;
-      clearEditor();
-      persist();
-    }
-  } catch(e) {
-    alert('Unable to import this project file.');
-  }
-  event.target.value='';
-}
-
-render();
-</script>
 </body>
 </html>
