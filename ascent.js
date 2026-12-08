@@ -43,30 +43,55 @@ function svgElement(tag, attributes = {}) {
   return element;
 }
 
+
 // LOAD PHILOSOPHICAL CONTENT
+
+const DATABASE_URL =
+  "https://script.google.com/macros/s/AKfycby2_LGwsek_II4ZYnoGl-Qjr2lRy5QgTjBhPazzRDzEKwYRZII6sETqyNj8X3xh9rzY/exec";
 
 async function loadContent() {
   try {
-    const response = await fetch("propositions.json", {
-      cache: "no-store"
+    const response = await fetch(DATABASE_URL, {
+      cache: "no-store",
+      redirect: "follow"
     });
 
-    if (!response.ok) throw new Error("Data unavailable");
+    if (!response.ok) {
+      throw new Error("Database unavailable");
+    }
 
     const data = await response.json();
-    if (!Array.isArray(data)) throw new Error("Invalid data");
+
+    if (!Array.isArray(data)) {
+      throw new Error("Invalid database response");
+    }
+
     steps = data;
+
+    console.log("Online database connected.");
+
   } catch (error) {
-    steps = ROMANS.map((r, i) => ({
-      book: String(i + 1),
-      kind: "Premise",
-      proposition: "Proposition to be supplied",
-      reference: "",
-      quotation: "",
-      reason: "",
-      commentary: ""
-    }));
+    console.error("Database connection failed:", error);
+
+    try {
+      const response = await fetch("propositions.json", {
+        cache: "no-store"
+      });
+
+      steps = await response.json();
+
+    } catch (error) {
+      steps = [];
+    }
+
+    alert(
+      "The online database could not be reached. " +
+      "Displaying fallback content."
+    );
   }
+
+  renderAll();
+}
 
   try {
     const draft = localStorage.getItem("ascensus-verus-v2");
