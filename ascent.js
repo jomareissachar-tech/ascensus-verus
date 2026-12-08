@@ -93,17 +93,6 @@ async function loadContent() {
   renderAll();
 }
 
-  try {
-    const draft = localStorage.getItem("ascensus-verus-v2");
-    if (draft) {
-      const data = JSON.parse(draft);
-      if (Array.isArray(data)) steps = data;
-    }
-  } catch (error) {}
-
-  renderAll();
-}
-
 // CLASSICAL ARCHITECTURE
 
 function drawPillar(x, y, width, step, index, book, number) {
