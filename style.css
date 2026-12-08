@@ -1,0 +1,319 @@
+
+/* ASCENSUS VERUS — THE TRUE ASCENT */
+
+:root {
+  --parchment: #eee7d6;
+  --ink: #39372e;
+  --gold: #c9ae73;
+  --dark: #242421;
+  --muted: #a89b80;
+  --border: #9d9074;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--dark);
+  color: var(--parchment);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+header {
+  text-align: center;
+  padding: 22px 15px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+h1 {
+  font-weight: normal;
+  font-size: clamp(24px, 4vw, 42px);
+  letter-spacing: 6px;
+  margin: 0;
+}
+
+.subtitle {
+  font-style: italic;
+  color: var(--gold);
+  margin: 8px 0;
+}
+
+.latin {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  border-bottom: 1px solid #ffffff20;
+}
+
+button {
+  font-family: inherit;
+  font-size: 14px;
+  background: transparent;
+  color: inherit;
+  border: 1px solid var(--border);
+  padding: 10px 18px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #c9ae7325;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+nav button.active {
+  background: var(--gold);
+  color: var(--dark);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* THE ARCHITECTURAL ASCENT */
+
+#viewport {
+  position: relative;
+  width: 100%;
+  height: 68vh;
+  min-height: 320px;
+  overflow: hidden;
+  background: #353733;
+  touch-action: none;
+}
+
+#viewport svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.pillar, .landing {
+  cursor: pointer;
+  outline: none;
+}
+
+.pillar:hover .inscription,
+.landing:hover .inscription,
+.pillar:focus .inscription,
+.landing:focus .inscription {
+  filter: brightness(1.15);
+  stroke: #d4b36b;
+  stroke-width: 2;
+}
+
+#stage-label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: #20221ed9;
+  color: var(--parchment);
+  padding: 10px 16px;
+  font-size: 12px;
+  letter-spacing: 3px;
+  pointer-events: none;
+}
+
+/* JOURNEY AND PROGRESS CONTROLS */
+
+.journey-controls {
+  position: sticky;
+  bottom: 0;
+  z-index: 20;
+  background: var(--dark);
+  padding: 15px 24px;
+  border-top: 1px solid var(--border);
+}
+
+.control-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+#progress {
+  flex: 1;
+  min-width: 20px;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+
+.progress-labels {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 10px;
+}
+
+#percentage {
+  color: var(--gold);
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* SCHOLARLY READING PANEL */
+
+.reading-panel {
+  background: var(--parchment);
+  color: var(--ink);
+  padding: 30px;
+  line-height: 1.8;
+  border-top: 2px solid var(--gold);
+}
+
+.reading-panel h2 {
+  font-weight: normal;
+  font-size: 25px;
+}
+
+.reading-panel h3 {
+  font-weight: normal;
+  border-bottom: 1px solid #b9ab8c;
+  padding-bottom: 8px;
+}
+
+.reference {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #89764f;
+  text-transform: uppercase;
+}
+
+blockquote {
+  margin: 20px 0;
+  padding: 12px 22px;
+  border-left: 3px solid #ad9560;
+  font-style: italic;
+  background: #e3dac6;
+}
+
+/* THE ARGUMENT AND SCRIPTORIUM */
+
+.scholarly-page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 35px 25px;
+  background: var(--parchment);
+  color: var(--ink);
+  min-height: 70vh;
+  line-height: 1.7;
+}
+
+.scholarly-page h2 {
+  font-weight: normal;
+  letter-spacing: 3px;
+}
+
+.argument-entry {
+  border-left: 3px solid #ad9560;
+  background: #e5dcc8;
+  margin: 18px 0;
+  padding: 20px;
+}
+
+.therefore {
+  text-align: center;
+  color: #89764f;
+  font-style: italic;
+}
+
+.book-heading {
+  text-align: center;
+  letter-spacing: 4px;
+  border-bottom: 1px solid #ad9560;
+  padding: 20px 0;
+  margin-top: 40px;
+}
+
+label {
+  display: block;
+  margin: 20px 0 7px;
+}
+
+input:not([type="range"]),
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  background: #fffaf0;
+  color: var(--ink);
+  border: 1px solid #b9ab8c;
+  font: inherit;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.editor-entry {
+  padding: 18px 0;
+  border-bottom: 1px solid #b9ab8c;
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  padding: 25px;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 600px) {
+  header {
+    padding: 15px 8px;
+  }
+
+  h1 {
+    letter-spacing: 3px;
+  }
+
+  #viewport {
+    height: 60vh;
+  }
+
+  .journey-controls {
+    padding: 12px;
+  }
+
+  .control-row {
+    gap: 8px;
+  }
+
+  button {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .reading-panel,
+  .scholarly-page {
+    padding: 20px;
+  }
+}
