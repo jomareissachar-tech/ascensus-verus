@@ -1,0 +1,66 @@
+
+[
+  {
+    "book": "1",
+    "kind": "Premise",
+    "proposition": "First proposition",
+    "reference": "",
+    "quotation": "",
+    "reason": "",
+    "commentary": ""
+  },
+  {
+    "book": "1",
+    "kind": "Premise",
+    "proposition": "Second proposition",
+    "reference": "",
+    "quotation": "",
+    "reason": "",
+    "commentary": ""
+  },
+  {
+    "book": "1",
+    "kind": "Conclusion",
+    "proposition": "Third proposition",
+    "reference": "",
+    "quotation": "",
+    "reason": "",
+    "commentary": ""
+  },
+  {
+    "book": "2",
+    "kind": "Premise",
+    "proposition": "First proposition of Book II",
+    "reference": "",
+    "quotation": "",
+    "reason": "",
+    "commentary": ""
+  },
+  {
+    "book": "3",
+    "kind": "Premise",
+    "proposition": "First proposition of Book III",
+    "reference": "",
+    "quotation": "",
+    "reason": "",
+    "commentary": ""
+  },
+  {
+    "book": "4",
+    "kind": "Premise",
+    "proposition": "First proposition of Book IV",
+    "reference": "",
+    "quotation": "",
+    "reason": "",
+    "commentary": ""
+  },
+  {
+    "book": "5",
+    "kind": "Premise",
+    "proposition": "First proposition of Book V",
+    "reference": "",
+    "quotation": "",
+    "reason": "",
+    "commentary": ""
+  }
+]
