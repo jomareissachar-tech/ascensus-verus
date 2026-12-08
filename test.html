@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ascensus Verus — Database Test</title>
+
+<style>
+body {
+  background: #eee8da;
+  color: #30291e;
+  font-family: Georgia, serif;
+  max-width: 650px;
+  margin: 60px auto;
+  padding: 25px;
+}
+input, button {
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 16px;
+}
+input {
+  width: 90%;
+}
+button {
+  background: #554b37;
+  color: white;
+  cursor: pointer;
+}
+#result {
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Ascensus Verus</h1>
+<h2>Database Connection Test</h2>
+
+<p>This test saves existing propositions unchanged.</p>
+
+<input
+  type="password"
+  id="key"
+  placeholder="Enter temporary editor key"
+  autocomplete="off"
+>
+
+<button id="test" onclick="runTest()">
+  Run Database Test
+</button>
+
+<p id="result">Awaiting test...</p>
+
+<script>
+const URL =
+"https://script.google.com/macros/s/AKfycby2_LGwsek_II4ZYnoGl-Qjr2lRy5QgTjBhPazzRDzEKwYRZII6sETqyNj8X3xh9rzY/exec";
+
+async function runTest() {
+  const output = document.getElementById("result");
+  const input = document.getElementById("key");
+  const button = document.getElementById("test");
+  const key = input.value;
+
+  input.value = "";
+
+  if (!key) {
+    output.textContent = "Please enter your editor key.";
+    return;
+  }
+
+  button.disabled = true;
+  output.textContent = "Testing database...\n";
+
+  try {
+    const response = await fetch(URL, {
+      cache: "no-store"
+    });
+
+    const original = await response.json();
+
+    if (!Array.isArray(original)) {
+      throw new Error("Invalid database response.");
+    }
+
+    output.textContent +=
+      "PASS: Database reading works.\n";
+
+    const result = await fetch(URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: JSON.stringify({
+        key: key,
+        previous: JSON.stringify(original),
+        steps: original
+      })
+    });
+
+    const data = await result.json();
+
+    if (!data.ok) {
+      throw new Error(data.error);
+    }
+
+    output.textContent +=
+      "PASS: Authenticated saving works.\n";
+
+    if (JSON.stringify(data.steps) !==
+        JSON.stringify(original)) {
+      throw new Error("Saved content differs.");
+    }
+
+    output.textContent +=
+      "PASS: Database content verified.\n";
+
+    output.textContent +=
+      "\nALL TESTS PASSED.";
+
+  } catch (error) {
+    output.textContent +=
+      "\nFAILED: " + error.message;
+  } finally {
+    button.disabled = false;
+  }
+}
+</script>
+
+</body>
+</html>
