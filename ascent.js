@@ -10,6 +10,9 @@ const NS = "http://www.w3.org/2000/svg";
 const $ = id => document.getElementById(id);
 
 let steps = [];
+let onlineSnapshot = null;
+let editorKey = "";
+let savingOnline = false;
 let nodes = [];
 let progress = 0;
 let editing = -1;
@@ -67,7 +70,7 @@ async function loadContent() {
     }
 
     steps = data;
-
+onlineSnapshot = JSON.stringify(data);
     console.log("Online database connected.");
 
   } catch (error) {
@@ -614,16 +617,77 @@ function moveStep(index, direction) {
   saveDraft();
 }
 
-function saveDraft() {
-  try {
-    localStorage.setItem(
-      "ascensus-verus-v2", JSON.stringify(steps)
-    );
-  } catch (error) {
-    alert("Browser storage unavailable. Export your work.");
+
+async function saveDraft() {
+  renderAll();
+
+  if (onlineSnapshot === null) {
+    alert("Database unavailable. Export your work before leaving.");
+    return;
   }
 
-  renderAll();
+  if (savingOnline) {
+    alert("A save is already in progress. Please wait.");
+    return;
+  }
+
+  if (!editorKey) {
+    editorKey = prompt(
+      "Enter your private editor key to save online:"
+    ) || "";
+  }
+
+  if (!editorKey) {
+    alert("Not saved online. Export your work or retry.");
+    return;
+  }
+
+  savingOnline = true;
+
+  const submitted = JSON.stringify(steps);
+
+  try {
+    const response = await fetch(DATABASE_URL, {
+      method: "POST",
+      headers: {
+        "Content-Type": "text/plain"
+      },
+      body: JSON.stringify({
+        key: editorKey,
+        previous: onlineSnapshot,
+        steps: JSON.parse(submitted)
+      })
+    });
+
+    const result = await response.json();
+
+    if (!result.ok) {
+      editorKey = "";
+      throw new Error(result.error);
+    }
+
+    onlineSnapshot = JSON.stringify(result.steps);
+
+    if (JSON.stringify(steps) !== submitted) {
+      alert("Earlier changes saved. Newer changes remain unsaved. Please save again.");
+    } else {
+      steps = result.steps;
+      renderAll();
+      alert("Successfully saved to the online database.");
+    }
+
+  } catch (error) {
+    editorKey = "";
+
+    alert(
+      "Online saving could not be confirmed: " +
+      error.message +
+      "\nExport your work before refreshing."
+    );
+
+  } finally {
+    savingOnline = false;
+  }
 }
 
 // PROJECT EXPORT AND IMPORT
